@@ -56,7 +56,9 @@ def get_espn_league_data(scoring_period_id=None):
     }
 
     try:
-        params = {"view": ["mTeam", "mRoster"]}
+        params = {
+            "view": ["mTeam", "mRoster", "mMatchup", "mMatchupScore"]
+        }
         if scoring_period_id is not None:
             params["scoringPeriodId"] = scoring_period_id
 
@@ -143,6 +145,52 @@ def build_standings(data):
     )
 
     return standings
+
+
+def build_playoff_bracket(data):
+    teams = {
+        str(team.get("id")): team.get("name", "Unknown Team").strip()
+        for team in data.get("teams", [])
+    }
+    matchups_by_period = {}
+
+    for matchup in data.get("schedule", []):
+        if matchup.get("playoffTierType") != "WINNERS_BRACKET":
+            continue
+
+        period_id = matchup.get("matchupPeriodId")
+        if not isinstance(period_id, int):
+            continue
+
+        home = matchup.get("home") or {}
+        away = matchup.get("away") or {}
+        home_id = home.get("teamId")
+        away_id = away.get("teamId")
+        home_team = teams.get(str(home_id)) if home_id is not None else None
+        away_team = teams.get(str(away_id)) if away_id is not None else None
+        matchup_winner = matchup.get("winner")
+        winner = (
+            home_team if matchup_winner == "HOME"
+            else away_team if matchup_winner == "AWAY"
+            else None
+        )
+
+        matchups_by_period.setdefault(period_id, []).append({
+            "homeTeam": home_team or "BYE",
+            "homePoints": home.get("totalPoints"),
+            "awayTeam": away_team or "BYE",
+            "awayPoints": away.get("totalPoints"),
+            "winner": winner
+        })
+
+    return [
+        {
+            "round": round_number,
+            "matchupPeriod": period_id,
+            "matchups": matchups_by_period[period_id]
+        }
+        for round_number, period_id in enumerate(sorted(matchups_by_period), start=1)
+    ]
 
 
 def build_top_scorers(data, week, limit=5):
@@ -311,7 +359,9 @@ def check_roster(roster, injury_lookup, teams_playing):
     return alerts
 
 ## CREATE WEEKLY WRAPPED
-def create_weekly_wrap_data(alerts, week, standings, top_scorers=None):
+def create_weekly_wrap_data(
+    alerts, week, standings, top_scorers=None, playoff_bracket=None
+):
     total_alerts = 0
     injury_alerts = 0
     bye_alerts = 0
@@ -365,6 +415,7 @@ def create_weekly_wrap_data(alerts, week, standings, top_scorers=None):
         "byeAlerts": bye_alerts,
         "standings": standings_data,
         "topScorers": top_scorers or [],
+        "playoffBracket": playoff_bracket or [],
         "teams": teams
     }
 
@@ -491,7 +542,8 @@ def main():
         alerts,
         week,
         standings,
-        top_scorers
+        top_scorers,
+        build_playoff_bracket(espn_data)
     )
     save_weekly_wrap(wrap_data)
 

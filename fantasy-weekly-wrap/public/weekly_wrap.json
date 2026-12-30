@@ -1,54 +1,119 @@
 {
-  "week": 4,
+  "week": 17,
   "teamsChecked": 4,
-  "totalAlerts": 4,
-  "injuryAlerts": 4,
+  "totalAlerts": 2,
+  "injuryAlerts": 2,
   "byeAlerts": 0,
   "standings": [
     {
       "rank": 1,
-      "team": "Diya Knows Ball",
-      "wins": 2,
-      "losses": 1,
+      "team": "Ishva's ER Waiting room",
+      "wins": 11,
+      "losses": 3,
       "ties": 0,
-      "points": 516.1
+      "points": 2242.08
     },
     {
       "rank": 2,
-      "team": "Ishva's Impressive Team",
-      "wins": 2,
-      "losses": 1,
+      "team": "Diya Knows Ball",
+      "wins": 9,
+      "losses": 5,
       "ties": 0,
-      "points": 429.76000000000005
+      "points": 2226.7400000000002
     },
     {
       "rank": 3,
       "team": "Khushi's Scoregasms",
-      "wins": 1,
-      "losses": 2,
+      "wins": 5,
+      "losses": 9,
       "ties": 0,
-      "points": 445.84
+      "points": 1953.84
     },
     {
       "rank": 4,
       "team": "ImmaWin",
-      "wins": 1,
-      "losses": 2,
+      "wins": 3,
+      "losses": 11,
       "ties": 0,
-      "points": 416.9
+      "points": 1898.88
+    }
+  ],
+  "topScorers": [
+    {
+      "player": "George Pickens",
+      "team": "Ishva's ER Waiting room",
+      "position": 3,
+      "points": 31.3,
+      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4426354.png"
+    },
+    {
+      "player": "Jaxon Smith-Njigba",
+      "team": "Ishva's ER Waiting room",
+      "position": 3,
+      "points": 27.200000000000003,
+      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4430878.png"
+    },
+    {
+      "player": "Josh Allen",
+      "team": "Khushi's Scoregasms",
+      "position": 1,
+      "points": 26.14,
+      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/3918298.png"
+    },
+    {
+      "player": "Ashton Jeanty",
+      "team": "Khushi's Scoregasms",
+      "position": 2,
+      "points": 25.700000000000003,
+      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4890973.png"
+    },
+    {
+      "player": "Garrett Wilson",
+      "team": "Khushi's Scoregasms",
+      "position": 3,
+      "points": 25.6,
+      "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4569618.png"
+    }
+  ],
+  "playoffBracket": [
+    {
+      "round": 1,
+      "matchupPeriod": 15,
+      "matchups": [
+        {
+          "homeTeam": "Ishva's ER Waiting room",
+          "homePoints": 158.78,
+          "awayTeam": "ImmaWin",
+          "awayPoints": 150.38,
+          "winner": "Ishva's ER Waiting room"
+        },
+        {
+          "homeTeam": "Diya Knows Ball",
+          "homePoints": 136.1,
+          "awayTeam": "Khushi's Scoregasms",
+          "awayPoints": 171.54,
+          "winner": "Khushi's Scoregasms"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "matchupPeriod": 16,
+      "matchups": [
+        {
+          "homeTeam": "Ishva's ER Waiting room",
+          "homePoints": 123.14,
+          "awayTeam": "Khushi's Scoregasms",
+          "awayPoints": 141.44,
+          "winner": null
+        }
+      ]
     }
   ],
   "teams": [
     {
-      "name": "Ishva's Impressive Team",
-      "alerts": [
-        {
-          "player": "Breece Hall",
-          "team": "NYJ",
-          "position": 2,
-          "reason": "INJURY: QUESTIONABLE"
-        }
-      ],
+      "name": "Ishva's ER Waiting room",
+      "alerts": [],
       "byeCount": 0
     },
     {
@@ -58,31 +123,27 @@
     },
     {
       "name": "Diya Knows Ball",
-      "alerts": [],
+      "alerts": [
+        {
+          "player": "Jahmyr Gibbs",
+          "team": "DET",
+          "position": 2,
+          "reason": "INJURY: QUESTIONABLE",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4429795.png"
+        },
+        {
+          "player": "CeeDee Lamb",
+          "team": "DAL",
+          "position": 3,
+          "reason": "INJURY: QUESTIONABLE",
+          "headshot": "https://a.espncdn.com/i/headshots/nfl/players/full/4241389.png"
+        }
+      ],
       "byeCount": 0
     },
     {
       "name": "Khushi's Scoregasms ",
-      "alerts": [
-        {
-          "player": "Josh Allen",
-          "team": "BUF",
-          "position": 1,
-          "reason": "INJURY: QUESTIONABLE"
-        },
-        {
-          "player": "De'Von Achane",
-          "team": "MIA",
-          "position": 2,
-          "reason": "INJURY: INJURED_RESERVE"
-        },
-        {
-          "player": "Justin Jefferson",
-          "team": "MIN",
-          "position": 3,
-          "reason": "INJURY: QUESTIONABLE"
-        }
-      ],
+      "alerts": [],
       "byeCount": 0
     }
   ]

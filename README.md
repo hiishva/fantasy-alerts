@@ -12,6 +12,7 @@ Fantasy Alerts retrieves a private ESPN fantasy league's rosters and standings, 
 - Reads the ESPN league ID and authentication cookies from environment variables.
 - Retrieves team rosters and standings from ESPN's fantasy football API.
 - Retrieves the five highest-scoring rostered players for the selected week.
+- Retrieves ESPN's league matchup schedule and includes the winners' playoff bracket when available.
 - Prompts for a week number, then retrieves NFL injury data and that week's schedule from ESPN.
 - Flags starters with injury statuses `QUESTIONABLE`, `DOUBTFUL`, `OUT`, `INJURED_RESERVE`, or `IR`, and starters whose NFL team is absent from the schedule response.
 - Prints a manager-by-manager lineup message and league standings.
@@ -72,7 +73,7 @@ cd fantasy-weekly-wrap/public
 python3 ../../fantasy-alerts/main.py
 ```
 
-Enter the NFL week when prompted. The script prints the lineup message and writes `fantasy-weekly-wrap/public/weekly_wrap.json`. The schedule request uses the entered week and the 2026 regular season.
+Enter the NFL week when prompted. The script prints the lineup message and writes `fantasy-weekly-wrap/public/weekly_wrap.json`. The injury-check schedule request uses the entered week; the wrap also shows ESPN's playoff winners' bracket when the league schedule contains playoff matchups.
 
 To check ESPN league connectivity without generating the weekly data, run from the repository root:
 
@@ -90,7 +91,7 @@ npm install
 npm run dev
 ```
 
-The app displays the generated week's summary, standings, a weekly top-scorers leaderboard, and team lineup alerts. The leaderboard appears when ESPN returns weekly player scores. To create a production build, run `npm run build` from `fantasy-weekly-wrap`.
+The app displays the generated week's summary, standings, the playoff bracket when available, a weekly top-scorers leaderboard, and team lineup alerts. The leaderboard appears when ESPN returns weekly player scores. To create a production build, run `npm run build` from `fantasy-weekly-wrap`.
 
 ## Data and Error Handling
 

@@ -60,7 +60,10 @@ function App() {
     setScreen((current) => current + 1);
   };
   const hasTopScorers = data.topScorers?.length > 0;
-  const teamStartScreen = hasTopScorers ? 5 : 4;
+  const hasPlayoffBracket = data.playoffBracket?.length > 0;
+  const topScorersScreen = 3 + (hasPlayoffBracket ? 1 : 0);
+  const lineupScreen = (hasTopScorers ? 4 : 3) + (hasPlayoffBracket ? 1 : 0);
+  const teamStartScreen = lineupScreen + 1;
 
   /*
    * SCREEN 0 — INTRO
@@ -185,9 +188,60 @@ function App() {
   }
 
   /*
+   * SCREEN 3 — PLAYOFF BRACKET
+   */
+  if (hasPlayoffBracket && screen === 3) {
+    return (
+      <div className={appClassName}>
+        <div className="card screen screen--playoff-bracket">
+          <p className="eyebrow">POSTSEASON</p>
+
+          <h2 className="screen-title">PLAYOFF BRACKET</h2>
+
+          <div className="playoff-bracket">
+            {data.playoffBracket.map((round) => (
+              <section className="playoff-round" key={round.round}>
+                <h3>ROUND {round.round}</h3>
+
+                {round.matchups.map((matchup, index) => (
+                  <div
+                    className="playoff-matchup"
+                    key={`${matchup.homeTeam}-${matchup.awayTeam}-${index}`}
+                  >
+                    {[["home", matchup.homeTeam, matchup.homePoints],
+                      ["away", matchup.awayTeam, matchup.awayPoints]].map(
+                      ([side, team, points]) => (
+                        <div
+                          className={`playoff-team${
+                            matchup.winner === team ? " playoff-team--winner" : ""
+                          }`}
+                          key={side}
+                        >
+                          <span>{team}</span>
+                          <strong>
+                            {typeof points === "number" ? points.toFixed(2) : "—"}
+                          </strong>
+                        </div>
+                      ),
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+
+          <button className="start-button" onClick={nextScreen}>
+            KEEP GOING →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  /*
    * SCREEN 3 — TOP SCORERS
    */
-  if (hasTopScorers && screen === 3) {
+  if (hasTopScorers && screen === topScorersScreen) {
     return (
       <div className={appClassName}>
         <div className="card screen screen--top-scorers">
@@ -238,7 +292,7 @@ function App() {
   /*
    * LINEUP INTRO
    */
-  if (screen === (hasTopScorers ? 4 : 3)) {
+  if (screen === lineupScreen) {
     return (
       <div className={appClassName}>
         <div className="card screen screen--lineup">
