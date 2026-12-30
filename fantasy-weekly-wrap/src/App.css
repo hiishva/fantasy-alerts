@@ -361,7 +361,7 @@ body {
   --coral: #ff7255;
   --mint: #71d9bd;
   --rule: rgba(244, 241, 223, 0.24);
-  
+  --grid-line: rgba(244, 241, 223, 0.07);
 
   position: relative;
   display: flex;
@@ -377,7 +377,70 @@ body {
       90deg,
       transparent 0,
       transparent 79px,
-      rgba(244, 241, 223, 0.07) 80px,
+      var(--grid-line) 80px,
+      transparent 81px
+    );
+}
+
+.app.theme-violet {
+  --ink: #211535;
+  --paper: #f8efff;
+  --lime: #e3a8ff;
+  --coral: #ff7b9c;
+  --mint: #8fe9c4;
+  --rule: rgba(248, 239, 255, 0.24);
+  --grid-line: rgba(248, 239, 255, 0.08);
+
+  background-image:
+    radial-gradient(ellipse at 85% 15%, rgba(143, 79, 190, 0.3), transparent 34%),
+    radial-gradient(ellipse at 10% 85%, rgba(255, 123, 156, 0.12), transparent 32%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 79px,
+      var(--grid-line) 80px,
+      transparent 81px
+    );
+}
+
+.app.theme-sunset {
+  --ink: #301b22;
+  --paper: #fff0d9;
+  --lime: #ffd166;
+  --coral: #ff8066;
+  --mint: #90d9bd;
+  --rule: rgba(255, 240, 217, 0.25);
+  --grid-line: rgba(255, 240, 217, 0.07);
+
+  background-image:
+    radial-gradient(ellipse at 78% 12%, rgba(255, 128, 102, 0.2), transparent 35%),
+    radial-gradient(ellipse at 12% 88%, rgba(255, 209, 102, 0.12), transparent 32%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 79px,
+      var(--grid-line) 80px,
+      transparent 81px
+    );
+}
+
+.app.theme-ice {
+  --ink: #102638;
+  --paper: #e8f7ff;
+  --lime: #73f0dc;
+  --coral: #ff8ba7;
+  --mint: #90b8ff;
+  --rule: rgba(232, 247, 255, 0.25);
+  --grid-line: rgba(232, 247, 255, 0.08);
+
+  background-image:
+    radial-gradient(ellipse at 82% 16%, rgba(45, 130, 174, 0.28), transparent 35%),
+    radial-gradient(ellipse at 12% 84%, rgba(115, 240, 220, 0.1), transparent 32%),
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 79px,
+      var(--grid-line) 80px,
       transparent 81px
     );
 }
@@ -386,7 +449,7 @@ body {
   position: fixed;
   z-index: 0;
   inset: 18px;
-  border: 1px solid rgba(244, 241, 223, 0.17);
+  border: 1px solid var(--rule);
   content: "";
   pointer-events: none;
 }
@@ -425,6 +488,14 @@ body {
 
 .screen--standings {
   --accent: var(--coral);
+}
+
+.screen--playoff-bracket {
+  --accent: var(--lime);
+}
+
+.screen--top-scorers {
+  --accent: var(--lime);
 }
 
 .screen--lineup {
@@ -603,6 +674,52 @@ body {
   border-bottom: 1px solid var(--rule);
 }
 
+.playoff-bracket {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+  margin: 8px 0 24px;
+}
+
+.playoff-round h3 {
+  margin-bottom: 8px;
+  color: var(--accent, var(--lime));
+  font-size: 13px;
+}
+
+.playoff-matchup {
+  margin-bottom: 10px;
+  border-top: 1px solid var(--rule);
+}
+
+.playoff-team {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  color: rgba(244, 241, 223, 0.68);
+  font-size: 13px;
+}
+
+.playoff-team span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playoff-team strong {
+  flex: 0 0 auto;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.playoff-team--winner,
+.playoff-team--winner strong {
+  color: var(--paper);
+  font-weight: 900;
+}
+
 .standing-row {
   display: grid;
   grid-template-columns: 58px minmax(0, 1fr) minmax(88px, auto) 8px;
@@ -650,6 +767,64 @@ body {
   color: var(--paper);
   font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
   font-size: 22px;
+  text-align: right;
+}
+
+.top-scorers {
+  border-bottom: 1px solid var(--rule);
+}
+
+.scorer-row {
+  display: grid;
+  grid-template-columns: 38px 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--rule);
+  animation: row-arrive 360ms ease-out both;
+}
+
+.scorer-rank {
+  color: var(--accent);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.scorer-headshot {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: rgba(244, 241, 223, 0.08);
+  object-fit: contain;
+}
+
+.scorer-info {
+  min-width: 0;
+}
+
+.scorer-name {
+  overflow: hidden;
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scorer-team {
+  margin-top: 4px;
+  color: rgba(244, 241, 223, 0.64);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scorer-points {
+  color: var(--paper);
+  font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: 20px;
   text-align: right;
 }
 
@@ -953,6 +1128,29 @@ body {
 
   .standing-points {
     font-size: 18px;
+  }
+
+  .scorer-row {
+    grid-template-columns: 30px 40px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 11px 0;
+  }
+
+  .scorer-headshot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .scorer-rank {
+    font-size: 24px;
+  }
+
+  .scorer-name {
+    font-size: 13px;
+  }
+
+  .scorer-points {
+    font-size: 17px;
   }
 }
 

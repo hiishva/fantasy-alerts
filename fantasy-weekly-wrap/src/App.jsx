@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 
 function App() {
   const [data, setData] = useState(null);
   const [screen, setScreen] = useState(0);
+  const [theme, setTheme] = useState("stadium");
+  const themeInitialized = useRef(false);
 
   useEffect(() => {
     fetch("/weekly_wrap.json")
@@ -12,9 +14,39 @@ function App() {
       .catch((error) => console.error("Error loading weekly wrap:", error));
   }, []);
 
+  useEffect(() => {
+    if (themeInitialized.current) {
+      return;
+    }
+    themeInitialized.current = true;
+
+    const themes = ["stadium", "violet", "sunset", "ice"];
+    let previousTheme;
+
+    try {
+      previousTheme = window.localStorage.getItem("weekly-wrap-theme");
+    } catch (error) {
+      console.warn("Unable to read the previous weekly-wrap theme:", error);
+    }
+
+    const availableThemes = themes.filter((candidate) => candidate !== previousTheme);
+    const nextTheme =
+      availableThemes[Math.floor(Math.random() * availableThemes.length)];
+
+    setTheme(nextTheme);
+
+    try {
+      window.localStorage.setItem("weekly-wrap-theme", nextTheme);
+    } catch (error) {
+      console.warn("Unable to save the weekly-wrap theme:", error);
+    }
+  }, []);
+
+  const appClassName = `app theme-${theme}`;
+
   if (!data) {
     return (
-      <div className="app">
+      <div className={appClassName}>
         <div className="card screen screen--loading">
           <div className="football">🏈</div>
           <h1>LOADING...</h1>
@@ -27,13 +59,18 @@ function App() {
   const nextScreen = () => {
     setScreen((current) => current + 1);
   };
+  const hasTopScorers = data.topScorers?.length > 0;
+  const hasPlayoffBracket = data.playoffBracket?.length > 0;
+  const topScorersScreen = 3 + (hasPlayoffBracket ? 1 : 0);
+  const lineupScreen = (hasTopScorers ? 4 : 3) + (hasPlayoffBracket ? 1 : 0);
+  const teamStartScreen = lineupScreen + 1;
 
   /*
    * SCREEN 0 — INTRO
    */
   if (screen === 0) {
     return (
-      <div className="app">
+      <div className={appClassName}>
         <div className="card screen screen--intro">
           <div className="football">🏈</div>
 
@@ -66,7 +103,7 @@ function App() {
    */
   if (screen === 1) {
     return (
-      <div className="app">
+      <div className={appClassName}>
         <div className="card screen screen--stats">
           <p className="eyebrow">THE WEEK IN NUMBERS</p>
 
@@ -107,7 +144,7 @@ function App() {
    */
   if (screen === 2) {
     return (
-      <div className="app">
+      <div className={appClassName}>
         <div className="card screen screen--standings">
           <p className="eyebrow">CURRENT STANDINGS</p>
 
@@ -151,11 +188,113 @@ function App() {
   }
 
   /*
-   * SCREEN 3 — LINEUP INTRO
+   * SCREEN 3 — PLAYOFF BRACKET
    */
-  if (screen === 3) {
+  if (hasPlayoffBracket && screen === 3) {
     return (
-      <div className="app">
+      <div className={appClassName}>
+        <div className="card screen screen--playoff-bracket">
+          <p className="eyebrow">POSTSEASON</p>
+
+          <h2 className="screen-title">PLAYOFF BRACKET</h2>
+
+          <div className="playoff-bracket">
+            {data.playoffBracket.map((round) => (
+              <section className="playoff-round" key={round.round}>
+                <h3>ROUND {round.round}</h3>
+
+                {round.matchups.map((matchup, index) => (
+                  <div
+                    className="playoff-matchup"
+                    key={`${matchup.homeTeam}-${matchup.awayTeam}-${index}`}
+                  >
+                    {[["home", matchup.homeTeam, matchup.homePoints],
+                      ["away", matchup.awayTeam, matchup.awayPoints]].map(
+                      ([side, team, points]) => (
+                        <div
+                          className={`playoff-team${
+                            matchup.winner === team ? " playoff-team--winner" : ""
+                          }`}
+                          key={side}
+                        >
+                          <span>{team}</span>
+                          <strong>
+                            {typeof points === "number" ? points.toFixed(2) : "—"}
+                          </strong>
+                        </div>
+                      ),
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+
+          <button className="start-button" onClick={nextScreen}>
+            KEEP GOING →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  /*
+   * SCREEN 3 — TOP SCORERS
+   */
+  if (hasTopScorers && screen === topScorersScreen) {
+    return (
+      <div className={appClassName}>
+        <div className="card screen screen--top-scorers">
+          <p className="eyebrow">WEEK {data.week} LEADERBOARD</p>
+
+          <h2 className="screen-title">TOP 5 PLAYERS</h2>
+
+          <div className="top-scorers">
+            {data.topScorers.slice(0, 5).map((scorer, index) => (
+              <div
+                className="scorer-row"
+                key={`${scorer.player}-${scorer.team}`}
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="scorer-rank">{index + 1}</div>
+
+                {scorer.headshot && (
+                  <img
+                    className="scorer-headshot"
+                    src={scorer.headshot}
+                    alt=""
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
+                )}
+
+                <div className="scorer-info">
+                  <div className="scorer-name">{scorer.player}</div>
+                  <div className="scorer-team">{scorer.team}</div>
+                </div>
+
+                <div className="scorer-points">
+                  {scorer.points.toFixed(2)}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <button className="start-button" onClick={nextScreen}>
+            TEAM CHECKS →
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  /*
+   * LINEUP INTRO
+   */
+  if (screen === lineupScreen) {
+    return (
+      <div className={appClassName}>
         <div className="card screen screen--lineup">
           <div className="lineup-icon">🚨</div>
 
@@ -182,10 +321,13 @@ function App() {
   }
 
   /*
-   * SCREENS 4–7 — INDIVIDUAL TEAMS
+   * INDIVIDUAL TEAMS
    */
-  if (screen >= 4 && screen <= 7) {
-    const teamIndex = screen - 4;
+  if (
+    screen >= teamStartScreen &&
+    screen < teamStartScreen + data.teams.length
+  ) {
+    const teamIndex = screen - teamStartScreen;
     const team = data.teams[teamIndex];
 
     if (!team) {
@@ -196,7 +338,7 @@ function App() {
       team.alerts.length + team.byeCount;
 
     return (
-      <div className="app">
+      <div className={appClassName}>
         <div className="card screen screen--team">
           <p className="eyebrow">
             TEAM {teamIndex + 1} OF {data.teams.length}
@@ -301,7 +443,7 @@ function App() {
    * FINAL SCREEN
    */
   return (
-    <div className="app">
+    <div className={appClassName}>
       <div className="card screen screen--final">
         <div className="football">🏈</div>
 
